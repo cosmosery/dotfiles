@@ -1,0 +1,20 @@
+version: "2.4"
+
+services:
+  boinc:
+    image: lscr.io/linuxserver/boinc:latest
+    container_name: boinc
+    restart: unless-stopped
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Seoul
+    volumes:
+      - ./config:/config
+    ports:
+      - "100.90.48.122:8080:8080"
+      - "100.90.48.122:8181:8181"
+    shm_size: "1gb"
+    cpus: 4.0

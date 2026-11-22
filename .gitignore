@@ -1,0 +1,15 @@
+.DS_Store
+._*
+*.bak
+*.bak-*
+*.log
+*.db
+*.db-shm
+*.db-wal
+*.pem
+*.key
+.env
+.env.*
+beszel_data/
+beszel_agent_data/
+__pycache__/

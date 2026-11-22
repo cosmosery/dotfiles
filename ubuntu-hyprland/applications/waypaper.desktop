@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Waypaper (Wallpaper)
+Comment=GUI wallpaper setter for Wayland
+Exec=/home/freerpcos/.local/bin/waypaper
+Icon=preferences-desktop-wallpaper
+Terminal=false
+Type=Application
+Categories=Settings;DesktopSettings;GTK;
