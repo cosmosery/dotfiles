@@ -20,7 +20,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "/opt/homebrew/bin/aerospace focus-monitor --wrap-around prev",
+                                        "shell_command": "/opt/homebrew/bin/aerospace focus-monitor prev",
                                         "repeat": false
                                     }
                                 ],
@@ -119,7 +119,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "/opt/homebrew/bin/aerospace focus-monitor --wrap-around prev",
+                                        "shell_command": "/opt/homebrew/bin/aerospace focus-monitor prev",
                                         "repeat": false
                                     }
                                 ],
@@ -218,7 +218,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "/opt/homebrew/bin/aerospace focus-monitor --wrap-around next",
+                                        "shell_command": "/opt/homebrew/bin/aerospace focus-monitor next",
                                         "repeat": false
                                     }
                                 ],
@@ -318,7 +318,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "/opt/homebrew/bin/aerospace focus-monitor --wrap-around next",
+                                        "shell_command": "/opt/homebrew/bin/aerospace focus-monitor next",
                                         "repeat": false
                                     }
                                 ],
