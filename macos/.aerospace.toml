@@ -99,6 +99,8 @@ automatically-unhide-macos-hidden-apps = false
 
     # 모니터 전환 / 현재 창을 다른 모니터로 보내고 따라가기
     alt-ctrl-tab = 'focus-monitor next'
+    alt-ctrl-shift-h = 'focus-monitor prev'
+    alt-ctrl-shift-l = 'focus-monitor next'
     alt-ctrl-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 
     alt-shift-semicolon = 'mode service'
