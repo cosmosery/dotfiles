@@ -10,6 +10,7 @@ Multi-machine configurations across macOS (`clarinet`), Ubuntu 26.04 + Hyprland 
   - `herdr/` — Nord-themed Herdr configuration
 - `macos/` — macOS (`clarinet`) configs
   - `.aerospace.toml` — AeroSpace tiling WM + Sketchybar hooks
+  - `karabiner/karabiner.json` — Karabiner-Elements profile, including the hfd.cn knob mappings for display focus, brightness, and browser zoom. Restore to `~/.config/karabiner/karabiner.json`.
   - `.zshrc`, `.gitconfig`
 - `ubuntu-hyprland/` — Ubuntu 26.04 (`freerpcos`) Nord Hyprland setup
   - `hypr/` — Hyprland `0.53.3` config (AeroSpace-aligned `Alt` bindings), `hyprlock`, `hypridle` (no suspend)
