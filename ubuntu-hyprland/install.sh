@@ -43,17 +43,21 @@ hyprmod --install || true
 uv tool install --force --python /usr/bin/python3 waypaper || true
 
 # Copy configs
-mkdir -p ~/.config/{hypr,waybar,fuzzel,mako,waypaper,fcitx5,herdr,nvim}
+mkdir -p ~/.config/{hypr,waybar,fuzzel,mako,waypaper,fcitx5,herdr,nvim,nwg-displays}
 cp -R "$REPO_DIR/common/nvim/." ~/.config/nvim/
 cp "$REPO_DIR/common/herdr/config.toml" ~/.config/herdr/config.toml
+cp "$REPO_DIR/common/herdr/move-pane.py" ~/.config/herdr/move-pane.py
+chmod +x ~/.config/herdr/move-pane.py
 sed -i 's/switch_ascii_input_source_in_prefix = true/switch_ascii_input_source_in_prefix = false/' ~/.config/herdr/config.toml
 
 cp -R "$UBU_DIR/hypr/." ~/.config/hypr/
+sed -i "s|/home/freerpcos|$HOME|g" ~/.config/hypr/hyprland.conf
 cp -R "$UBU_DIR/waybar/." ~/.config/waybar/
 cp -R "$UBU_DIR/fuzzel/." ~/.config/fuzzel/
 cp -R "$UBU_DIR/mako/." ~/.config/mako/
 cp -R "$UBU_DIR/waypaper/." ~/.config/waypaper/
 cp -R "$UBU_DIR/fcitx5/." ~/.config/fcitx5/
+cp -R "$UBU_DIR/nwg-displays/." ~/.config/nwg-displays/
 cp "$UBU_DIR/applications/"*.desktop ~/.local/share/applications/
 cp "$UBU_DIR/shell/.tmux.conf" ~/.tmux.conf
 cp "$UBU_DIR/shell/.gitconfig" ~/.gitconfig

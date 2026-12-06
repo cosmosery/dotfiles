@@ -9,6 +9,7 @@ EnumerateSkipFirst=False
 0=Hangul
 1=Shift+space
 2=Control+space
+3=Alt+Alt_R
 
 [Behavior]
 ActiveByDefault=False

@@ -25,10 +25,10 @@ focus_pane_left = ["prefix+h", "ctrl+alt+h"]
 focus_pane_down = ["prefix+j", "ctrl+alt+j"]
 focus_pane_up = ["prefix+k", "ctrl+alt+k"]
 focus_pane_right = ["prefix+l", "ctrl+alt+l"]
-swap_pane_left = "prefix+ctrl+h"
-swap_pane_down = "prefix+ctrl+j"
-swap_pane_up = "prefix+ctrl+k"
-swap_pane_right = "prefix+ctrl+l"
+swap_pane_left = ""
+swap_pane_down = ""
+swap_pane_up = ""
+swap_pane_right = ""
 resize_pane_left = "prefix+shift+h"
 resize_pane_down = "prefix+shift+j"
 resize_pane_up = "prefix+shift+k"
@@ -55,3 +55,27 @@ prompt_new_tab_name = false
 
 [experimental]
 switch_ascii_input_source_in_prefix = true
+
+[[keys.command]]
+key = ["prefix+ctrl+h", "prefix+shift+left"]
+type = "shell"
+command = "python3 \"$HOME/.config/herdr/move-pane.py\" left"
+description = "Move pane left"
+
+[[keys.command]]
+key = ["prefix+ctrl+l", "prefix+shift+right"]
+type = "shell"
+command = "python3 \"$HOME/.config/herdr/move-pane.py\" right"
+description = "Move pane right"
+
+[[keys.command]]
+key = ["prefix+ctrl+k", "prefix+shift+up"]
+type = "shell"
+command = "python3 \"$HOME/.config/herdr/move-pane.py\" up"
+description = "Move pane up"
+
+[[keys.command]]
+key = ["prefix+ctrl+j", "prefix+shift+down"]
+type = "shell"
+command = "python3 \"$HOME/.config/herdr/move-pane.py\" down"
+description = "Move pane down"
