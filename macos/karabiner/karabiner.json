@@ -5,6 +5,43 @@
             "complex_modifications": {
                 "rules": [
                     {
+                        "description": "Fn+J / Fn+K to Page Down / Page Up",
+                        "manipulators": [
+                            {
+                                "type": "basic",
+                                "from": {
+                                    "key_code": "j",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "fn"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "page_down"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "from": {
+                                    "key_code": "k",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "fn"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "page_up"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
                         "description": "hfd.cn volume knob: display focus, brightness, and browser zoom",
                         "manipulators": [
                             {

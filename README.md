@@ -24,6 +24,11 @@ Multi-machine configurations across macOS (`clarinet`), Ubuntu 26.04 + Hyprland 
   - `probook-freerpcos/portainer-agent/compose.yml`
   - `dorm-rpcoserver/boinc/docker-compose.yml` & `monitoring/docker-compose.yml`
 
+## macOS Fn shortcuts
+
+- `Fn+J` and `Fn+K` send Page Down and Page Up through the Karabiner profile.
+- To open Emoji & Symbols with `Fn+E`, set **System Settings → Keyboard → Press 🌐 key to → Do Nothing**. macOS provides `Fn+E` as a built-in shortcut.
+
 ## Quick Restore (Ubuntu 26.04)
 
 ```bash
