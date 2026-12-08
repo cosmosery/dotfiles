@@ -24,6 +24,22 @@ Multi-machine configurations across macOS (`clarinet`), Ubuntu 26.04 + Hyprland 
   - `probook-freerpcos/portainer-agent/compose.yml`
   - `dorm-rpcoserver/boinc/docker-compose.yml` & `monitoring/docker-compose.yml`
 
+## macOS AeroSpace desk layout
+
+Press `Option+Shift+O` to restore the desk layout on connected displays. Extra tiled windows move to workspaces 2, 6, or 8. The built-in display uses KakaoTalk, Token Monitor, and Apple Music in workspace 9.
+
+From the repository root, install the helper with Xcode's macOS SDK. The binding uses Homebrew's Python 3 and AeroSpace at `/opt/homebrew/bin`. AeroSpace needs Accessibility access to restore minimized windows and position the optional floating panel.
+
+```bash
+mkdir -p "$HOME/.config/aerospace"
+cp macos/aerospace/restore-desk-layout.py "$HOME/.config/aerospace/"
+sdk="$(xcrun --sdk macosx --show-sdk-path)"
+xcrun --sdk macosx swiftc -sdk "$sdk" -O macos/aerospace/desk-window-geometry.swift \
+  -o "$HOME/.config/aerospace/desk-window-geometry"
+```
+
+Use `macos/.aerospace.toml` as `~/.aerospace.toml`, or merge its binding, gaps, and monitor assignments into your active AeroSpace config. Run `aerospace reload-config` after installation. The latest restore result is recorded in `~/.config/aerospace/restore-desk-layout.last.log`.
+
 ## macOS Fn shortcuts
 
 - `Fn+J` and `Fn+K` send Page Down and Page Up through the Karabiner profile.

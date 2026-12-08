@@ -30,7 +30,7 @@ automatically-unhide-macos-hidden-apps = false
     preset = 'qwerty'
 
 [gaps]
-    inner.horizontal = 5
+    inner.horizontal = [{ monitor."^ULTRON 2760G$" = 4 }, 5]
     inner.vertical =   5
     outer.left =       0
     outer.bottom =     0
@@ -38,6 +38,7 @@ automatically-unhide-macos-hidden-apps = false
     outer.right =      0
 
 [mode.main.binding]
+    alt-shift-o = 'exec-and-forget /opt/homebrew/bin/python3 "$HOME/.config/aerospace/restore-desk-layout.py" --hotkey'
 
     # All possible keys:
 
@@ -171,14 +172,12 @@ run = 'layout tiling'
 if.app-id = 'com.kakao.KakaoTalkMac'
 run = 'layout floating'
 
-# ULTRON은 5·6번, 주 모니터는 1~4번 사용
-# ULTRON이 없으면 5·6번도 주 모니터 사용
-# 음악 / 메신저는 맥북 화면, 내장 화면이 없으면 주 모니터 사용
+# 물리 디스플레이별 워크스페이스. 해당 화면이 없으면 현재 주 디스플레이로 대체.
 [workspace-to-monitor-force-assignment]
-1 = 'main'
-2 = 'main'
-3 = 'main'
-4 = 'main'
+1 = ['^LS27B61x$', 'main']
+2 = ['^LS27B61x$', 'main']
+3 = ['^LS27B61x$', 'main']
+4 = ['^LS27B61x$', 'main']
 5 = ['^ULTRON 2760G$', 'main']
 6 = ['^ULTRON 2760G$', 'main']
 7 = ['built-in', 'main']
