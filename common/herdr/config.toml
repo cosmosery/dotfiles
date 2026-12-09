@@ -18,6 +18,8 @@ rename_tab = "prefix+,"
 new_tab = "prefix+c"
 previous_tab = "prefix+p"
 next_tab = "prefix+n"
+move_tab_previous = "prefix+left"
+move_tab_next = "prefix+right"
 close_tab = "prefix+&"
 split_vertical = "prefix+|"
 split_horizontal = "prefix+minus"
@@ -44,6 +46,7 @@ navigate_pane_up = "ctrl+k"
 navigate_pane_down = "ctrl+j"
 
 [ui]
+redraw_on_focus_gained = false
 accent = "#88c0d0"
 mouse_capture = true
 tab_bar_position = "top"
