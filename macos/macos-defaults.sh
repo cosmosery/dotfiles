@@ -14,11 +14,7 @@ defaults write com.apple.dock autohide-delay -float 1000
 defaults write -g _HIHideMenuBar -bool true
 osascript -e 'tell application "System Events" to set autohide menu bar of dock preferences to true' || true
 
-# Trackpad three-finger drag & Ctrl+Cmd drag anywhere on window
-defaults write com.apple.AppleMultitouchTrackpad TrackpadThreeFingerDrag -bool true
-defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad TrackpadThreeFingerDrag -bool true
-defaults write com.apple.AppleMultitouchTrackpad Dragging -bool false
-defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Dragging -bool false
+# Ctrl+Cmd drag anywhere on window
 defaults write -g NSWindowShouldDragOnGesture -bool true
 
 killall Dock || true
