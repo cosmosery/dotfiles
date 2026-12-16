@@ -5,6 +5,7 @@ ZSH_THEME="agnoster"
 
 plugins=(
     git
+    fzf-tab
     zsh-syntax-highlighting
     zsh-autosuggestions
 )
@@ -47,6 +48,25 @@ function spacevideo {
 }
 
 # >>> power-cli-tools >>>
+# eza / bat / nvim / lazydocker / safe trash aliases
+if command -v eza >/dev/null 2>&1; then
+    alias ls="eza --icons --group-directories-first"
+    alias ll="eza -la --icons --git --group-directories-first"
+    alias lt="eza --tree --level=2 --icons --group-directories-first"
+    function chpwd() {
+        [[ -o interactive ]] && eza --icons --group-directories-first
+    }
+fi
+command -v bat >/dev/null 2>&1 && alias bcat="bat --paging=never"
+command -v nvim >/dev/null 2>&1 && alias vim="nvim"
+command -v lazydocker >/dev/null 2>&1 && alias ld="lazydocker"
+command -v trash >/dev/null 2>&1 && alias del="trash"
+
+# fzf-tab previews
+zstyle ":fzf-tab:complete:cd:*" fzf-preview "eza -1 --color=always \$realpath"
+zstyle ":fzf-tab:complete:__zoxide_z:*" fzf-preview "eza -1 --color=always \$realpath"
+zstyle ":completion:*" menu no
+
 # zoxide (smart cd: z <query>)
 command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"
 
@@ -63,5 +83,12 @@ function y() {
     IFS= read -r -d "" cwd < "$tmp"
     [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
     rm -f -- "$tmp"
+}
+
+# sesh (tmux + zoxide fuzzy session picker)
+function t() {
+    local session
+    session=$(sesh list --icons | fzf --height 50% --reverse --no-sort --ansi --border-label " sesh " --prompt "⚡  ")
+    [ -n "$session" ] && sesh connect "$session"
 }
 # <<< power-cli-tools <<<
