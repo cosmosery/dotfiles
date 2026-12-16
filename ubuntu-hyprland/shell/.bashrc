@@ -132,3 +132,36 @@ export PATH="$HOME/.local/bin:$PATH"
 [[ -f ~/.bash-preexec.sh ]] && source ~/.bash-preexec.sh
 command -v atuin >/dev/null 2>&1 && eval "$(atuin init bash)"
 # <<< atuin-sync <<<
+
+# >>> power-cli-tools >>>
+if command -v eza >/dev/null 2>&1; then
+    alias ls="eza --icons --group-directories-first"
+    alias ll="eza -la --icons --git --group-directories-first"
+    alias lt="eza --tree --level=2 --icons --group-directories-first"
+    function cd() {
+        builtin cd "$@" || return
+        [[ $- == *i* ]] && eza --icons --group-directories-first
+    }
+fi
+command -v bat >/dev/null 2>&1 && alias bcat="bat --paging=never"
+command -v nvim >/dev/null 2>&1 && alias vim="nvim"
+command -v lazydocker >/dev/null 2>&1 && alias ld="lazydocker"
+command -v gio >/dev/null 2>&1 && alias del="gio trash"
+
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init bash)"
+command -v direnv >/dev/null 2>&1 && eval "$(direnv hook bash)"
+
+function y() {
+    local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+    yazi "$@" --cwd-file="$tmp"
+    IFS= read -r -d "" cwd < "$tmp"
+    [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
+    rm -f -- "$tmp"
+}
+
+function t() {
+    local session
+    session=$(sesh list --icons | fzf --height 50% --reverse --no-sort --ansi --border-label " sesh " --prompt "⚡  ")
+    [ -n "$session" ] && sesh connect "$session"
+}
+# <<< power-cli-tools <<<
