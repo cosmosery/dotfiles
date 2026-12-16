@@ -1,5 +1,7 @@
 {
-    "global": { "show_in_menu_bar": false },
+    "global": {
+        "show_in_menu_bar": false
+    },
     "profiles": [
         {
             "complex_modifications": {
@@ -8,7 +10,6 @@
                         "description": "Fn+J / Fn+K to Page Down / Page Up",
                         "manipulators": [
                             {
-                                "type": "basic",
                                 "from": {
                                     "key_code": "j",
                                     "modifiers": {
@@ -21,10 +22,10 @@
                                     {
                                         "key_code": "page_down"
                                     }
-                                ]
+                                ],
+                                "type": "basic"
                             },
                             {
-                                "type": "basic",
                                 "from": {
                                     "key_code": "k",
                                     "modifiers": {
@@ -37,7 +38,8 @@
                                     {
                                         "key_code": "page_up"
                                     }
-                                ]
+                                ],
+                                "type": "basic"
                             }
                         ]
                     },
@@ -45,7 +47,18 @@
                         "description": "hfd.cn volume knob: display focus, brightness, and browser zoom",
                         "manipulators": [
                             {
-                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            {
+                                                "is_keyboard": true,
+                                                "product_id": 591,
+                                                "vendor_id": 1452
+                                            }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "consumer_key_code": "volume_decrement",
                                     "modifiers": {
@@ -57,25 +70,25 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "/opt/homebrew/bin/aerospace focus-monitor prev",
-                                        "repeat": false
+                                        "repeat": false,
+                                        "shell_command": "/opt/homebrew/bin/aerospace focus-monitor prev"
                                     }
                                 ],
-                                "conditions": [
-                                    {
-                                        "type": "device_if",
-                                        "identifiers": [
-                                            {
-                                                "vendor_id": 1452,
-                                                "product_id": 591,
-                                                "is_keyboard": true
-                                            }
-                                        ]
-                                    }
-                                ]
+                                "type": "basic"
                             },
                             {
-                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            {
+                                                "is_keyboard": true,
+                                                "product_id": 591,
+                                                "vendor_id": 1452
+                                            }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "consumer_key_code": "volume_decrement",
                                     "modifiers": {
@@ -90,21 +103,29 @@
                                         "repeat": false
                                     }
                                 ],
-                                "conditions": [
-                                    {
-                                        "type": "device_if",
-                                        "identifiers": [
-                                            {
-                                                "vendor_id": 1452,
-                                                "product_id": 591,
-                                                "is_keyboard": true
-                                            }
-                                        ]
-                                    }
-                                ]
+                                "type": "basic"
                             },
                             {
-                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            {
+                                                "is_keyboard": true,
+                                                "product_id": 591,
+                                                "vendor_id": 1452
+                                            }
+                                        ],
+                                        "type": "device_if"
+                                    },
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.apple\\.Safari$",
+                                            "^com\\.google\\.Chrome$",
+                                            "^company\\.thebrowser\\.Browser$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
                                 "from": {
                                     "consumer_key_code": "volume_decrement",
                                     "modifiers": {
@@ -122,29 +143,21 @@
                                         "repeat": false
                                     }
                                 ],
-                                "conditions": [
-                                    {
-                                        "type": "device_if",
-                                        "identifiers": [
-                                            {
-                                                "vendor_id": 1452,
-                                                "product_id": 591,
-                                                "is_keyboard": true
-                                            }
-                                        ]
-                                    },
-                                    {
-                                        "type": "frontmost_application_if",
-                                        "bundle_identifiers": [
-                                            "^com\\.apple\\.Safari$",
-                                            "^com\\.google\\.Chrome$",
-                                            "^company\\.thebrowser\\.Browser$"
-                                        ]
-                                    }
-                                ]
+                                "type": "basic"
                             },
                             {
-                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            {
+                                                "is_keyboard": true,
+                                                "product_id": 591,
+                                                "vendor_id": 1452
+                                            }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "volume_down",
                                     "modifiers": {
@@ -156,25 +169,25 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "/opt/homebrew/bin/aerospace focus-monitor prev",
-                                        "repeat": false
+                                        "repeat": false,
+                                        "shell_command": "/opt/homebrew/bin/aerospace focus-monitor prev"
                                     }
                                 ],
-                                "conditions": [
-                                    {
-                                        "type": "device_if",
-                                        "identifiers": [
-                                            {
-                                                "vendor_id": 1452,
-                                                "product_id": 591,
-                                                "is_keyboard": true
-                                            }
-                                        ]
-                                    }
-                                ]
+                                "type": "basic"
                             },
                             {
-                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            {
+                                                "is_keyboard": true,
+                                                "product_id": 591,
+                                                "vendor_id": 1452
+                                            }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "volume_down",
                                     "modifiers": {
@@ -189,21 +202,29 @@
                                         "repeat": false
                                     }
                                 ],
-                                "conditions": [
-                                    {
-                                        "type": "device_if",
-                                        "identifiers": [
-                                            {
-                                                "vendor_id": 1452,
-                                                "product_id": 591,
-                                                "is_keyboard": true
-                                            }
-                                        ]
-                                    }
-                                ]
+                                "type": "basic"
                             },
                             {
-                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            {
+                                                "is_keyboard": true,
+                                                "product_id": 591,
+                                                "vendor_id": 1452
+                                            }
+                                        ],
+                                        "type": "device_if"
+                                    },
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.apple\\.Safari$",
+                                            "^com\\.google\\.Chrome$",
+                                            "^company\\.thebrowser\\.Browser$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "volume_down",
                                     "modifiers": {
@@ -221,29 +242,21 @@
                                         "repeat": false
                                     }
                                 ],
-                                "conditions": [
-                                    {
-                                        "type": "device_if",
-                                        "identifiers": [
-                                            {
-                                                "vendor_id": 1452,
-                                                "product_id": 591,
-                                                "is_keyboard": true
-                                            }
-                                        ]
-                                    },
-                                    {
-                                        "type": "frontmost_application_if",
-                                        "bundle_identifiers": [
-                                            "^com\\.apple\\.Safari$",
-                                            "^com\\.google\\.Chrome$",
-                                            "^company\\.thebrowser\\.Browser$"
-                                        ]
-                                    }
-                                ]
+                                "type": "basic"
                             },
                             {
-                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            {
+                                                "is_keyboard": true,
+                                                "product_id": 591,
+                                                "vendor_id": 1452
+                                            }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "consumer_key_code": "volume_increment",
                                     "modifiers": {
@@ -255,25 +268,25 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "/opt/homebrew/bin/aerospace focus-monitor next",
-                                        "repeat": false
+                                        "repeat": false,
+                                        "shell_command": "/opt/homebrew/bin/aerospace focus-monitor next"
                                     }
                                 ],
-                                "conditions": [
-                                    {
-                                        "type": "device_if",
-                                        "identifiers": [
-                                            {
-                                                "vendor_id": 1452,
-                                                "product_id": 591,
-                                                "is_keyboard": true
-                                            }
-                                        ]
-                                    }
-                                ]
+                                "type": "basic"
                             },
                             {
-                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            {
+                                                "is_keyboard": true,
+                                                "product_id": 591,
+                                                "vendor_id": 1452
+                                            }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "consumer_key_code": "volume_increment",
                                     "modifiers": {
@@ -288,21 +301,29 @@
                                         "repeat": false
                                     }
                                 ],
-                                "conditions": [
-                                    {
-                                        "type": "device_if",
-                                        "identifiers": [
-                                            {
-                                                "vendor_id": 1452,
-                                                "product_id": 591,
-                                                "is_keyboard": true
-                                            }
-                                        ]
-                                    }
-                                ]
+                                "type": "basic"
                             },
                             {
-                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            {
+                                                "is_keyboard": true,
+                                                "product_id": 591,
+                                                "vendor_id": 1452
+                                            }
+                                        ],
+                                        "type": "device_if"
+                                    },
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.apple\\.Safari$",
+                                            "^com\\.google\\.Chrome$",
+                                            "^company\\.thebrowser\\.Browser$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
                                 "from": {
                                     "consumer_key_code": "volume_increment",
                                     "modifiers": {
@@ -321,29 +342,21 @@
                                         "repeat": false
                                     }
                                 ],
-                                "conditions": [
-                                    {
-                                        "type": "device_if",
-                                        "identifiers": [
-                                            {
-                                                "vendor_id": 1452,
-                                                "product_id": 591,
-                                                "is_keyboard": true
-                                            }
-                                        ]
-                                    },
-                                    {
-                                        "type": "frontmost_application_if",
-                                        "bundle_identifiers": [
-                                            "^com\\.apple\\.Safari$",
-                                            "^com\\.google\\.Chrome$",
-                                            "^company\\.thebrowser\\.Browser$"
-                                        ]
-                                    }
-                                ]
+                                "type": "basic"
                             },
                             {
-                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            {
+                                                "is_keyboard": true,
+                                                "product_id": 591,
+                                                "vendor_id": 1452
+                                            }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "volume_up",
                                     "modifiers": {
@@ -355,25 +368,25 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "/opt/homebrew/bin/aerospace focus-monitor next",
-                                        "repeat": false
+                                        "repeat": false,
+                                        "shell_command": "/opt/homebrew/bin/aerospace focus-monitor next"
                                     }
                                 ],
-                                "conditions": [
-                                    {
-                                        "type": "device_if",
-                                        "identifiers": [
-                                            {
-                                                "vendor_id": 1452,
-                                                "product_id": 591,
-                                                "is_keyboard": true
-                                            }
-                                        ]
-                                    }
-                                ]
+                                "type": "basic"
                             },
                             {
-                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            {
+                                                "is_keyboard": true,
+                                                "product_id": 591,
+                                                "vendor_id": 1452
+                                            }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "volume_up",
                                     "modifiers": {
@@ -388,21 +401,29 @@
                                         "repeat": false
                                     }
                                 ],
-                                "conditions": [
-                                    {
-                                        "type": "device_if",
-                                        "identifiers": [
-                                            {
-                                                "vendor_id": 1452,
-                                                "product_id": 591,
-                                                "is_keyboard": true
-                                            }
-                                        ]
-                                    }
-                                ]
+                                "type": "basic"
                             },
                             {
-                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            {
+                                                "is_keyboard": true,
+                                                "product_id": 591,
+                                                "vendor_id": 1452
+                                            }
+                                        ],
+                                        "type": "device_if"
+                                    },
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.apple\\.Safari$",
+                                            "^com\\.google\\.Chrome$",
+                                            "^company\\.thebrowser\\.Browser$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "volume_up",
                                     "modifiers": {
@@ -421,32 +442,52 @@
                                         "repeat": false
                                     }
                                 ],
-                                "conditions": [
-                                    {
-                                        "type": "device_if",
-                                        "identifiers": [
-                                            {
-                                                "vendor_id": 1452,
-                                                "product_id": 591,
-                                                "is_keyboard": true
-                                            }
-                                        ]
-                                    },
-                                    {
-                                        "type": "frontmost_application_if",
-                                        "bundle_identifiers": [
-                                            "^com\\.apple\\.Safari$",
-                                            "^com\\.google\\.Chrome$",
-                                            "^company\\.thebrowser\\.Browser$"
-                                        ]
-                                    }
-                                ]
+                                "type": "basic"
                             }
                         ]
                     },
-                    { "eval_js": "// JavaScript must be written in ECMAScript 5.1.\n\nfunction main() {\n  return {\n    description: 'hfd.cn Right Option -> instant F19 tap',\n    manipulators: [\n      {\n        type: 'basic',\n        from: {\n          key_code: 'right_option',\n          modifiers: {\n            optional: ['any'],\n          },\n        },\n        to: [\n          {\n            key_code: 'f19',\n            repeat: false,\n          },\n        ],\n        conditions: [\n          {\n            type: 'device_if',\n            identifiers: [\n              {\n                vendor_id: 1452,\n                product_id: 591,\n                is_keyboard: true,\n              },\n            ],\n          },\n        ],\n      },\n    ],\n  }\n}\n\nmain()" },
-                    { "eval_js": "// JavaScript must be written in ECMAScript 5.1.\n\nfunction main() {\n  return {\n    description: 'Right Command -> instant F19 tap',\n    description_notes: [\n      '- right_command down: immediately send F19 down + up',\n    ],\n    manipulators: [\n      {\n        from: {\n          key_code: 'right_command',\n          modifiers: {\n            optional: ['any'],\n          },\n        },\n        to: [\n          {\n            key_code: 'f19',\n            repeat: false,\n          },\n        ],\n        type: 'basic',\n      },\n    ],\n  }\n}\n\nmain()" },
-                    { "eval_js": "// JavaScript must be written in ECMAScript 5.1.\n\nfunction main() {\n  return {\n    description: 'Ctrl+Option+Z/X -> Fn+Ctrl+Shift+Left/Right',\n    description_notes: [\n      '- ctrl+option+z: fn+ctrl+shift+left_arrow',\n      '- ctrl+option+x: fn+ctrl+shift+right_arrow',\n    ],\n    manipulators: [\n      remapKey('z', 'left_arrow'),\n      remapKey('x', 'right_arrow'),\n    ],\n  }\n}\n\nfunction remapKey(from, to) {\n  console.log(\n    'ctrl+option+' + from +\n    ' -> fn+ctrl+shift+' + to\n  )\n\n  return {\n    type: 'basic',\n    from: {\n      key_code: from,\n      modifiers: {\n        mandatory: ['control', 'option'],\n      },\n    },\n    to: [\n      {\n        key_code: to,\n        modifiers: ['fn', 'left_control', 'left_shift'],\n      },\n    ],\n  }\n}\n\nmain()" }
+                    {
+                        "eval_js": "// JavaScript must be written in ECMAScript 5.1.\n\nfunction main() {\n  return {\n    description: 'hfd.cn Right Option -> instant F19 tap',\n    manipulators: [\n      {\n        type: 'basic',\n        from: {\n          key_code: 'right_option',\n          modifiers: {\n            optional: ['any'],\n          },\n        },\n        to: [\n          {\n            key_code: 'f19',\n            repeat: false,\n          },\n        ],\n        conditions: [\n          {\n            type: 'device_if',\n            identifiers: [\n              {\n                vendor_id: 1452,\n                product_id: 591,\n                is_keyboard: true,\n              },\n            ],\n          },\n        ],\n      },\n    ],\n  }\n}\n\nmain()"
+                    },
+                    {
+                        "eval_js": "// JavaScript must be written in ECMAScript 5.1.\n\nfunction main() {\n  return {\n    description: 'Right Command -> instant F19 tap',\n    description_notes: [\n      '- right_command down: immediately send F19 down + up',\n    ],\n    manipulators: [\n      {\n        from: {\n          key_code: 'right_command',\n          modifiers: {\n            optional: ['any'],\n          },\n        },\n        to: [\n          {\n            key_code: 'f19',\n            repeat: false,\n          },\n        ],\n        type: 'basic',\n      },\n    ],\n  }\n}\n\nmain()"
+                    },
+                    {
+                        "eval_js": "// JavaScript must be written in ECMAScript 5.1.\n\nfunction main() {\n  return {\n    description: 'Ctrl+Option+Z/X -> Fn+Ctrl+Shift+Left/Right',\n    description_notes: [\n      '- ctrl+option+z: fn+ctrl+shift+left_arrow',\n      '- ctrl+option+x: fn+ctrl+shift+right_arrow',\n    ],\n    manipulators: [\n      remapKey('z', 'left_arrow'),\n      remapKey('x', 'right_arrow'),\n    ],\n  }\n}\n\nfunction remapKey(from, to) {\n  console.log(\n    'ctrl+option+' + from +\n    ' -> fn+ctrl+shift+' + to\n  )\n\n  return {\n    type: 'basic',\n    from: {\n      key_code: from,\n      modifiers: {\n        mandatory: ['control', 'option'],\n      },\n    },\n    to: [\n      {\n        key_code: to,\n        modifiers: ['fn', 'left_control', 'left_shift'],\n      },\n    ],\n  }\n}\n\nmain()"
+                    },
+                    {
+                        "description": "Caps Lock as Hyper for shortcuts, Caps Lock when tapped",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "caps_lock",
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "left_shift",
+                                        "lazy": true,
+                                        "modifiers": [
+                                            "left_control",
+                                            "left_option",
+                                            "left_command"
+                                        ]
+                                    }
+                                ],
+                                "to_if_alone": [
+                                    {
+                                        "hold_down_milliseconds": 200,
+                                        "key_code": "caps_lock"
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    }
                 ]
             },
             "devices": [
@@ -507,8 +548,14 @@
                     "ignore": false,
                     "simple_modifications": [
                         {
-                            "from": { "key_code": "mute" },
-                            "to": [{ "key_code": "play_or_pause" }]
+                            "from": {
+                                "key_code": "mute"
+                            },
+                            "to": [
+                                {
+                                    "key_code": "play_or_pause"
+                                }
+                            ]
                         }
                     ]
                 },
@@ -534,7 +581,8 @@
                         "product_id": 50503,
                         "vendor_id": 1133
                     },
-                    "ignore": true
+                    "ignore": false,
+                    "mouse_flip_vertical_wheel": true
                 },
                 {
                     "identifiers": {
@@ -554,16 +602,37 @@
                     "ignore": false,
                     "simple_modifications": [
                         {
-                            "from": { "consumer_key_code": "mute" },
-                            "to": [{ "consumer_key_code": "play_or_pause" }]
+                            "from": {
+                                "consumer_key_code": "mute"
+                            },
+                            "to": [
+                                {
+                                    "consumer_key_code": "play_or_pause"
+                                }
+                            ]
                         }
                     ]
+                },
+                {
+                    "identifiers": {
+                        "is_pointing_device": true,
+                        "product_id": 49301,
+                        "vendor_id": 1133
+                    },
+                    "ignore": false,
+                    "mouse_flip_vertical_wheel": true
                 }
             ],
             "fn_function_keys": [
                 {
-                    "from": { "key_code": "f6" },
-                    "to": [{ "key_code": "f6" }]
+                    "from": {
+                        "key_code": "f6"
+                    },
+                    "to": [
+                        {
+                            "key_code": "f6"
+                        }
+                    ]
                 }
             ],
             "name": "Default profile",

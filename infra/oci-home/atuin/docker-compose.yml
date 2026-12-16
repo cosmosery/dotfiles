@@ -1,0 +1,36 @@
+services:
+  atuin:
+    container_name: atuin-server
+    restart: unless-stopped
+    image: ghcr.io/atuinsh/atuin:18.28.0
+    command: start
+    volumes:
+      - "./config:/config"
+    ports:
+      - "100.104.188.13:8888:8888"
+    environment:
+      ATUIN_HOST: "0.0.0.0"
+      ATUIN_PORT: "8888"
+      ATUIN_OPEN_REGISTRATION: "false"
+      ATUIN_DB_URI: "postgres://${ATUIN_DB_USERNAME}:${ATUIN_DB_PASSWORD}@db/${ATUIN_DB_NAME}"
+      RUST_LOG: "info"
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    container_name: atuin-postgres
+    image: postgres:16-alpine
+    restart: unless-stopped
+    volumes:
+      - "./database:/var/lib/postgresql/data"
+    environment:
+      POSTGRES_USER: "${ATUIN_DB_USERNAME}"
+      POSTGRES_PASSWORD: "${ATUIN_DB_PASSWORD}"
+      POSTGRES_DB: "${ATUIN_DB_NAME}"
+      TZ: "Asia/Seoul"
+      PGTZ: "Asia/Seoul"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${ATUIN_DB_USERNAME} -d ${ATUIN_DB_NAME}"]
+      interval: 3s
+      timeout: 3s
+      retries: 10

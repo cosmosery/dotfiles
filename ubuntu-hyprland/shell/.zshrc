@@ -18,3 +18,12 @@ export EDITOR="nvim"
 export PATH="$HOME/.local/bin:$HOME/.opencode/bin:$HOME/.cargo/bin:$PATH"
 
 . "$HOME/.local/bin/env"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/freerpcos/.local/bin:$PATH"
+
+# >>> atuin-sync >>>
+export PATH="$HOME/.local/bin:$PATH"
+command -v atuin >/dev/null 2>&1 && eval "$(atuin init zsh)"
+# <<< atuin-sync <<<

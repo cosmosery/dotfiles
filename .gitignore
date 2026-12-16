@@ -10,6 +10,7 @@
 *.key
 .env
 .env.*
+!.env.example
 beszel_data/
 beszel_agent_data/
 __pycache__/

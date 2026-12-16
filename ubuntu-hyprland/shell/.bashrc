@@ -122,3 +122,13 @@ fi
 export PATH=/home/freerpcos/.opencode/bin:$PATH
 export EDITOR="nvim"
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/freerpcos/.local/bin:$PATH"
+
+# >>> atuin-sync >>>
+export PATH="$HOME/.local/bin:$PATH"
+[[ -f ~/.bash-preexec.sh ]] && source ~/.bash-preexec.sh
+command -v atuin >/dev/null 2>&1 && eval "$(atuin init bash)"
+# <<< atuin-sync <<<
