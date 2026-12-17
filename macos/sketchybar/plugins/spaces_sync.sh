@@ -85,7 +85,7 @@ done
 if [ -x "/Users/rpcos/.local/bin/borders" ] && [ -n "$FOCUSED" ]; then
     WIN_COUNT=$(printf '%s' "$WINDOWS_JSON" | /opt/homebrew/bin/jq --arg ws "$FOCUSED" '[.[] | select(.workspace == $ws)] | length' 2>/dev/null || echo 0)
     if [ "${WIN_COUNT:-0}" -ge 2 ]; then
-        /Users/rpcos/.local/bin/borders active_color=0xccffffff >/dev/null 2>&1 || true
+        /Users/rpcos/.local/bin/borders active_color=0xff88c0d0 >/dev/null 2>&1 || true
     else
         /Users/rpcos/.local/bin/borders active_color=0x00000000 >/dev/null 2>&1 || true
     fi
