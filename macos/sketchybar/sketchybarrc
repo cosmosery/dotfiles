@@ -6,9 +6,10 @@ PLUGIN_DIR="$CONFIG_DIR/plugins"
 # Pitch-black bar melts seamlessly into MacBook Pro mini-LED notch
 sketchybar --bar \
     position=top \
-    height=38 \
+    height=34 \
+    notch_display_height=41 \
     topmost=window \
-    notch_width=200 \
+    notch_width=237 \
     color=0xff000000 \
     sticky=on \
     font_smoothing=on \
