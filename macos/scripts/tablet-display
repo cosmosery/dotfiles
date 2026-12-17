@@ -27,7 +27,7 @@ write_sunshine_conf() {
     cat > "$SUNSHINE_CONF" << CONFEOF
 output_name = ${did}
 encoder = videotoolbox
-hevc_mode = 2
+hevc_mode = 1
 fps = [60, 120]
 resolutions = [
     1280x800,
