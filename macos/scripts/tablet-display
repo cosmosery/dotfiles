@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+BD="/Applications/BetterDisplay.app/Contents/MacOS/BetterDisplay"
+SUNSHINE_APP="/Applications/Sunshine.app"
+SUNSHINE_CONF="$HOME/.config/sunshine/sunshine.conf"
+VS_NAME="GalaxyTabS9"
+
+get_display_id() {
+    "$BD" get -identifiers 2>/dev/null | /usr/bin/python3 -c '
+import json, sys
+raw = "[" + sys.stdin.read().strip() + "]"
+try:
+    items = json.loads(raw)
+except Exception:
+    sys.exit(0)
+for it in items:
+    if it.get("name") == "GalaxyTabS9" and it.get("displayID"):
+        print(it["displayID"])
+        break
+'
+}
+
+write_sunshine_conf() {
+    local did="$1"
+    mkdir -p "$(dirname "$SUNSHINE_CONF")"
+    cat > "$SUNSHINE_CONF" << CONFEOF
+output_name = ${did}
+encoder = videotoolbox
+hevc_mode = 2
+fps = [60, 120]
+resolutions = [
+    1280x800,
+    1440x900,
+    1600x1000,
+    1920x1200,
+    2560x1600
+]
+origin_web_ui_allowed = lan
+CONFEOF
+}
+
+cmd="${1:-status}"
+case "$cmd" in
+    on)
+        if ! "$BD" get -identifiers 2>/dev/null | grep -q "\"name\" : \"${VS_NAME}\""; then
+            "$BD" create -type=VirtualScreen -virtualScreenName="${VS_NAME}" -aspectWidth=16 -aspectHeight=10 -sizeInch=11 -connected=on >/dev/null 2>&1 || true
+        else
+            "$BD" set -name="${VS_NAME}" -connected=on >/dev/null 2>&1 || true
+        fi
+        sleep 1.2
+        DID="$(get_display_id)"
+        if [ -z "$DID" ]; then
+            echo "Error: could not read ${VS_NAME} displayID from BetterDisplay" >&2
+            exit 1
+        fi
+        write_sunshine_conf "$DID"
+        pkill -x Sunshine 2>/dev/null || true
+        sleep 0.4
+        open -g -a "$SUNSHINE_APP"
+        sleep 1.2
+        WIFI_IP="$(ipconfig getifaddr en0 2>/dev/null || echo "N/A")"
+        TS_IP="$(tailscale ip -4 2>/dev/null || echo "N/A")"
+        echo "GalaxyTabS9 virtual display: ON (displayID=${DID})"
+        echo "Sunshine: RUNNING (https://localhost:47990)"
+        echo "Moonlight connect IP: Wi-Fi=${WIFI_IP} | Tailscale=${TS_IP}"
+        ;;
+    off)
+        pkill -x Sunshine 2>/dev/null || true
+        "$BD" set -name="${VS_NAME}" -connected=off >/dev/null 2>&1 || true
+        echo "GalaxyTabS9 virtual display & Sunshine: OFF"
+        ;;
+    status)
+        DID="$(get_display_id || true)"
+        RES="$("$BD" get -name="${VS_NAME}" -resolution 2>/dev/null || echo "disconnected")"
+        if pgrep -x Sunshine >/dev/null 2>&1; then
+            SUN="RUNNING"
+        else
+            SUN="STOPPED"
+        fi
+        echo "VirtualScreen(${VS_NAME}): displayID=${DID:-none} resolution=${RES}"
+        echo "Sunshine: ${SUN}"
+        ;;
+    *)
+        echo "Usage: tablet-display {on|off|status}"
+        exit 1
+        ;;
+esac
