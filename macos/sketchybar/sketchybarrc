@@ -210,4 +210,14 @@ sketchybar --add item fleet right \
         script="$PLUGIN_DIR/fleet.sh" \
     --subscribe fleet system_woke
 
+# Dynamically hide SketchyBar on tablet virtual displays (SideScreen / GalaxyTabS9)
+sketchybar --add item display_filter left \
+    --set display_filter \
+        drawing=off \
+        updates=on \
+        script="$PLUGIN_DIR/display_filter.sh" \
+    --subscribe display_filter display_change system_woke
+
+"$PLUGIN_DIR/display_filter.sh"
+
 sketchybar --update
