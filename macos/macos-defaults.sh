@@ -14,8 +14,10 @@ defaults write com.apple.dock autohide-delay -float 1000
 defaults write -g _HIHideMenuBar -bool true
 osascript -e 'tell application "System Events" to set autohide menu bar of dock preferences to true' || true
 
-# Ctrl+Cmd drag anywhere on window
+# Ctrl+Cmd drag anywhere on window & sharp square window corners (macOS 26+)
 defaults write -g NSWindowShouldDragOnGesture -bool true
+defaults write -g NSConvolutionOverride1 -float 0.01
+defaults write -g NSConvolutionOverride2 -float 0.01
 
 killall Dock || true
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u 2>/dev/null || true
