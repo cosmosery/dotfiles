@@ -80,13 +80,3 @@ for sid in 1 2 3 4 5 6 7 8 9; do
 done
 
 "$SKETCHYBAR" "${CMD_ARGS[@]}"
-
-# Smart focus border: show only when focused workspace has 2+ windows
-if [ -x "/Users/rpcos/.local/bin/borders" ] && [ -n "$FOCUSED" ]; then
-    WIN_COUNT=$(printf '%s' "$WINDOWS_JSON" | /opt/homebrew/bin/jq --arg ws "$FOCUSED" '[.[] | select(.workspace == $ws)] | length' 2>/dev/null || echo 0)
-    if [ "${WIN_COUNT:-0}" -ge 2 ]; then
-        /Users/rpcos/.local/bin/borders active_color=0xff88c0d0 >/dev/null 2>&1 || true
-    else
-        /Users/rpcos/.local/bin/borders active_color=0x00000000 >/dev/null 2>&1 || true
-    fi
-fi
