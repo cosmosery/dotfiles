@@ -1,0 +1,288 @@
+tap "asmvik/formulae", "https://github.com/asmvik/homebrew-formulae.git"
+tap "daipeihust/tap"
+tap "dzirtusss/tap"
+tap "felixkratz/formulae", "https://github.com/FelixKratz/homebrew-formulae", trusted: { formulae: ["sketchybar"] }
+tap "homebrew/cask-fonts"
+tap "homebrew/services"
+tap "lizardbyte/homebrew", trusted: true
+tap "momenbasel/phosphor"
+tap "mongodb/brew"
+tap "nikitabobko/tap"
+tap "rtk-ai/tap", trusted: { formulae: ["rtk"] }
+tap "se7enbrc/glimmer", trusted: true
+tap "stablyai/orca"
+tap "steipete/tap"
+tap "supabase/tap", trusted: { formulae: ["supabase"] }
+# Next-generation aircrack with lots of new features
+brew "aircrack-ng"
+# Zstandard is a real-time compression algorithm
+brew "zstd"
+# Image format providing lossless and lossy compression for web images
+brew "webp"
+# New file format for still image compression
+brew "jpeg-xl"
+# Codec library for encoding and decoding AV1 video streams
+brew "aom"
+# Core application library for C
+brew "glib"
+# OpenType text shaping engine
+brew "harfbuzz"
+# Development kit for the Java programming language
+brew "openjdk"
+# Tool for reverse engineering 3rd party, closed, binary Android apps
+brew "apktool"
+# Protocol definitions and daemon for D-Bus at-spi
+brew "at-spi2-core"
+# Improved shell history for zsh, bash, fish and nushell
+brew "atuin"
+# Package compiler and linker metadata toolkit
+brew "pkgconf"
+# GNU Ubiquitous Intelligent Language for Extensions
+brew "guile"
+# Automated text file generator
+brew "autogen"
+# Tool for generating GNU Standards-compliant Makefiles
+brew "automake"
+# Clone of cat(1) with syntax highlighting and Git integration
+brew "bat"
+# Agent for the Beszel lightweight server monitoring platform
+brew "beszel-agent"
+# Resource monitor. C++ version and continuation of bashtop and bpytop
+brew "btop"
+# Cloudflare Tunnel client (formerly Argo Tunnel)
+brew "cloudflared"
+# Cross-platform make
+brew "cmake"
+# Container runtimes on MacOS (and Linux) with minimal setup
+brew "colima"
+# Load/unload environment variables based on $PWD
+brew "direnv"
+# Isolated development environments using Docker
+brew "docker-compose"
+# Collection of reusable C++ library artifacts developed at Facebook
+brew "folly"
+# C++14 implementation of the TLS-1.3 standard
+brew "fizz"
+# Modular, composable client/server abstractions framework
+brew "wangle"
+# Facebook's branch of Apache Thrift, including a new C++ server
+brew "fbthrift"
+# Thrift functions for querying information from a service
+brew "fb303"
+# Shared library for Watchman and Eden projects
+brew "edencommon"
+# C library implementing the SSH2 protocol
+brew "libssh2"
+# Modern, maintained replacement for ls
+brew "eza"
+# Simple, fast and user-friendly alternative to find
+brew "fd"
+# Play, record, convert, and stream select audio and video codecs
+brew "ffmpeg"
+# Command-line fuzzy finder written in Go
+brew "fzf"
+# GNU compiler collection
+brew "gcc"
+# Library for encoding and decoding .avif files
+brew "libavif"
+# Toolkit for image loading and pixel buffer manipulation
+brew "gdk-pixbuf"
+# GitHub command-line tool
+brew "gh"
+# Framework for layout and rendering of i18n text
+brew "pango"
+# OCR (Optical Character Recognition) engine
+brew "tesseract"
+# Syntax-highlighting pager for git and diff output
+brew "git-delta"
+# Quickly rewrite git repository history
+brew "git-filter-repo"
+# GNU Transport Layer Security (TLS) Library
+brew "gnutls"
+# Library for USB device access
+brew "libusb"
+# GSettings schemas for desktop components
+brew "gsettings-desktop-schemas"
+# Toolkit for creating graphical user interfaces
+brew "gtk+3"
+# Canvas widget for GTK+ using the Cairo 2D library for drawing
+brew "goocanvas"
+# Image manipulation
+brew "netpbm"
+# Library to render SVG files using Cairo
+brew "librsvg"
+# Graph visualization software from AT&T and Bell Labs
+brew "graphviz"
+# Agent multiplexer that lives in your terminal
+brew "herdr"
+# Improved top (interactive process viewer)
+brew "htop"
+# Verilog simulation and synthesis tool
+brew "icarus-verilog"
+# Lightweight and flexible command-line JSON processor
+brew "jq"
+# Handy way to save and run project-specific commands
+brew "just"
+# Lazier way to manage everything docker
+brew "lazydocker"
+# Simple terminal UI for git commands
+brew "lazygit"
+# Subtitle renderer for the ASS/SSA subtitle format
+brew "libass"
+# Library to communicate with iOS devices natively
+brew "libimobiledevice"
+# C websockets server library
+brew "libwebsockets"
+# Polyglot runtime manager (asdf rust clone)
+brew "mise"
+# Message broker implementing the MQTT protocol
+brew "mosquitto"
+# Open source relational database management system
+brew "mysql"
+# Open source relational database management system
+brew "mysql-client"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim"
+# Port scanning utility for large networks
+brew "nmap"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node"
+# Package for scientific computing with Python
+brew "numpy", link: false
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@1.1"
+# Open Visual Inference And Optimization toolkit for AI inference
+brew "openvino"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.15"
+# Execute binaries from Python packages in isolated environments
+brew "pipx"
+# PDF rendering library (based on the xpdf-3.0 code base)
+brew "poppler"
+# Cross-platform library for audio I/O
+brew "portaudio"
+# Implementation of Telnet and SSH
+brew "putty"
+# Python version management
+brew "pyenv"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.11"
+# Cross-platform application and UI framework
+brew "qt"
+# Tool Command Language
+brew "tcl-tk"
+# Software environment for statistical computing
+brew "r"
+# Reverse engineering framework
+brew "radare2"
+# Persistent key-value database, with built-in net interface
+brew "redis"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# Display and control your Android device
+brew "scrcpy"
+# Smart session manager for the terminal
+brew "sesh"
+# CLI for extracting streams from various websites to a video player
+brew "streamlink"
+# Open source continuous file synchronization application
+brew "syncthing"
+# Enables extra languages support for Tesseract
+brew "tesseract-lang"
+# Terminal multiplexer
+brew "tmux"
+# CLI tool that moves files or folder to the trash
+brew "trash"
+# Parser generator tool
+brew "tree-sitter-cli"
+# Validating, recursive, caching DNS resolver
+brew "unbound"
+# Extremely fast Python package installer and resolver, written in Rust
+brew "uv"
+# ASGI web server
+brew "uvicorn", link: false
+# Watch files and take action when they change
+brew "watchman"
+# Bundler for JavaScript and friends
+brew "webpack"
+# Extensible IRC client
+brew "weechat"
+# Internet file retriever
+brew "wget"
+# Port of OpenAI's Whisper model in C/C++
+brew "whisper.cpp"
+# JavaScript package manager
+brew "yarn"
+# Blazing fast terminal file manager written in Rust, based on async I/O
+brew "yazi"
+# Feature-rich command-line audio/video downloader
+brew "yt-dlp"
+# Programming language designed for robustness, optimality, and clarity
+brew "zig"
+# Shell extension to navigate your filesystem faster
+brew "zoxide"
+# UNIX shell (command interpreter)
+brew "zsh"
+# Fish-like fast/unobtrusive autosuggestions for zsh
+brew "zsh-autosuggestions"
+# Fish shell like syntax highlighting for zsh
+brew "zsh-syntax-highlighting"
+# Switch your input method through terminal
+brew "daipeihust/tap/im-select", trusted: true
+# AeroSpace is an i3-like tiling window manager for macOS
+cask "nikitabobko/tap/aerospace", trusted: true
+# Enable Windows-like alt-tab
+cask "alt-tab"
+# Android SDK component
+cask "android-platform-tools"
+# Automated testing of webapps for Google Chrome
+cask "chromedriver"
+# OpenAI's coding agent that runs in your terminal
+cask "codex"
+# Menu bar usage monitor for Codex and Claude
+cask "steipete/tap/codexbar", trusted: true
+# Browser for SQLite databases
+cask "db-browser-for-sqlite"
+# App to build and share containerised applications and microservices
+cask "docker-desktop"
+# Monospaced programming font for Hangul and Latin
+cask "font-d2coding"
+# Monospaced coding typeface with ligatures for programming operators
+cask "font-fira-code"
+# Hack patched with Nerd Fonts developer icons
+cask "font-hack-nerd-font"
+# Meslo LG patched with Nerd Fonts developer icons
+cask "font-meslo-lg-nerd-font"
+# Application icon font for SketchyBar
+cask "font-sketchybar-app-font"
+# Terminal emulator that uses platform-native UI and GPU acceleration
+cask "ghostty"
+# Native client for the Sunshine game-streaming server
+cask "se7enbrc/glimmer/glimmer"
+cask "gtkwave"
+# Desktop automation application
+cask "hammerspoon"
+# Terminal emulator as alternative to Apple's Terminal app
+cask "iterm2"
+# Find shortcuts for any installed application
+cask "keyclu"
+# Free cross-platform office suite, fresh version
+cask "libreoffice"
+# Full TeX Live distribution without GUI applications
+cask "mactex-no-gui"
+# Smooths scrolling and set mouse scroll directions independently
+cask "mos"
+# Reverse proxy, secure introspectable tunnels to localhost
+cask "ngrok"
+# IDE for orchestrating AI coding agents across terminals and worktrees
+cask "stablyai/orca/orca", trusted: true
+# Free and open-source iOS device manager
+cask "momenbasel/phosphor/phosphor", trusted: true
+# Open source virtual/remote desktop application
+cask "rustdesk"
+# Mesh VPN based on WireGuard
+cask "tailscale-app"
+# Vim-like keyboard navigation for Safari in pure Lua
+cask "dzirtusss/tap/vifari", trusted: true
+# Open-source version of the X.Org X Window System
+cask "xquartz"
