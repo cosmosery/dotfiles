@@ -79,26 +79,6 @@ sketchybar --add item front_app left \
         script="$PLUGIN_DIR/front_app.sh" \
     --subscribe front_app front_app_switched
 
-# Left of notch (q) — next upcoming macOS Calendar event
-sketchybar --add item next_event q \
-    --set next_event \
-        update_freq=60 \
-        updates=on \
-        drawing=off \
-        icon="󰃭" \
-        icon.font="Hack Nerd Font:Medium:12.0" \
-        icon.color=0xff71717a \
-        icon.padding_left=6 \
-        icon.padding_right=5 \
-        label.font="Hack Nerd Font:Medium:11.5" \
-        label.color=0xffa1a1aa \
-        label.padding_right=8 \
-        label.max_chars=26 \
-        background.drawing=off \
-        click_script="open -a Calendar" \
-        script="$PLUGIN_DIR/next_event.sh" \
-    --subscribe next_event system_woke
-
 # Right side — clean borderless monochrome HUD on pure black
 sketchybar --add item clock right \
     --set clock \
