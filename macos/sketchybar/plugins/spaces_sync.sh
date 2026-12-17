@@ -3,7 +3,6 @@ export PATH="/Users/rpcos/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/
 
 source "$HOME/.config/sketchybar/plugins/icon_helper.sh"
 
-# Wait briefly if AeroSpace socket is starting up
 AEROSPACE="/opt/homebrew/bin/aerospace"
 SKETCHYBAR="/Users/rpcos/.local/bin/sketchybar"
 
@@ -40,34 +39,34 @@ for sid in 1 2 3 4 5 6 7 8 9; do
         CMD_ARGS+=(
             --set "space.$sid"
             drawing=on
-            background.drawing=on
-            background.color=0xff88c0d0
-            icon.color=0xff2e3440
-            label.color=0xff2e3440
+            background.color=0x26ffffff
+            background.border_color=0x44ffffff
+            icon.color=0xffffffff
+            label.color=0xffffffff
             label="$icon_strip"
             label.drawing="$( [ -n "$icon_strip" ] && echo on || echo off )"
-            icon.padding_right="$( [ -n "$icon_strip" ] && echo 5 || echo 8 )"
+            icon.padding_right="$( [ -n "$icon_strip" ] && echo 5 || echo 7 )"
         )
     elif [ "$is_visible" -eq 1 ]; then
         CMD_ARGS+=(
             --set "space.$sid"
             drawing=on
-            background.drawing=on
-            background.color=0xff4c566a
-            icon.color=0xffeceff4
-            label.color=0xffeceff4
+            background.color=0x14ffffff
+            background.border_color=0x22ffffff
+            icon.color=0xffe4e4e7
+            label.color=0xffd4d4d8
             label="$icon_strip"
             label.drawing="$( [ -n "$icon_strip" ] && echo on || echo off )"
-            icon.padding_right="$( [ -n "$icon_strip" ] && echo 5 || echo 8 )"
+            icon.padding_right="$( [ -n "$icon_strip" ] && echo 5 || echo 7 )"
         )
     elif [ -n "$icon_strip" ]; then
         CMD_ARGS+=(
             --set "space.$sid"
             drawing=on
-            background.drawing=on
-            background.color=0xff3b4252
-            icon.color=0xffd8dee9
-            label.color=0xff88c0d0
+            background.color=0x00000000
+            background.border_color=0x00000000
+            icon.color=0xff71717a
+            label.color=0xffa1a1aa
             label="$icon_strip"
             label.drawing=on
             icon.padding_right=5

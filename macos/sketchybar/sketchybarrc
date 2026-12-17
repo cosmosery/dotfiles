@@ -3,49 +3,50 @@ export PATH="/Users/rpcos/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/
 
 PLUGIN_DIR="$CONFIG_DIR/plugins"
 
+# Pitch-black bar melts seamlessly into MacBook Pro mini-LED notch
 sketchybar --bar \
     position=top \
     height=38 \
     topmost=window \
     notch_width=200 \
-    blur_radius=20 \
-    color=0xe62e3440 \
+    color=0xff000000 \
     sticky=on \
     font_smoothing=on \
     shadow=off \
-    padding_left=8 \
-    padding_right=8
+    padding_left=10 \
+    padding_right=10
 
 sketchybar --default \
-    icon.font="Hack Nerd Font:Bold:13.0" \
-    label.font="Hack Nerd Font:Semibold:12.0" \
-    icon.color=0xffeceff4 \
-    label.color=0xffeceff4 \
-    padding_left=3 \
-    padding_right=3
+    icon.font="Hack Nerd Font:Medium:13.0" \
+    label.font="Hack Nerd Font:Medium:12.0" \
+    icon.color=0xffa1a1aa \
+    label.color=0xffe4e4e7 \
+    padding_left=4 \
+    padding_right=4
 
 sketchybar --add event aerospace_workspace_change
 
-# Workspaces 1..9 (with running app icons via sketchybar-app-font)
+# Workspaces 1..9 (minimal monochrome pills; active = frosted glass)
 for sid in 1 2 3 4 5 6 7 8 9; do
     sketchybar --add item "space.$sid" left \
         --set "space.$sid" \
             drawing=off \
             icon="$sid" \
-            icon.font="Hack Nerd Font:Bold:12.5" \
-            icon.padding_left=8 \
+            icon.font="Hack Nerd Font:Bold:12.0" \
+            icon.padding_left=7 \
             icon.padding_right=5 \
-            label.font="sketchybar-app-font:Regular:14.5" \
+            label.font="sketchybar-app-font:Regular:14.0" \
             label.padding_left=0 \
-            label.padding_right=8 \
-            label.y_offset=0 \
-            background.corner_radius=7 \
+            label.padding_right=7 \
+            background.corner_radius=6 \
             background.height=24 \
+            background.border_width=1 \
+            background.border_color=0x00000000 \
+            background.color=0x00000000 \
             background.drawing=on \
             click_script="/opt/homebrew/bin/aerospace workspace $sid"
 done
 
-# Single workspace controller item (syncs all 9 workspaces in one atomic batch)
 sketchybar --add item spaces_sync left \
     --set spaces_sync \
         drawing=off \
@@ -54,61 +55,59 @@ sketchybar --add item spaces_sync left \
         script="$PLUGIN_DIR/spaces_sync.sh" \
     --subscribe spaces_sync aerospace_workspace_change front_app_switched space_windows_change display_change system_woke
 
-# Focused app indicator
+# Subtle separator + focused app name
+sketchybar --add item sep_left left \
+    --set sep_left \
+        icon="│" \
+        icon.color=0xff3f3f46 \
+        icon.padding_left=4 \
+        icon.padding_right=4 \
+        label.drawing=off
+
 sketchybar --add item front_app left \
     --set front_app \
-        icon.font="sketchybar-app-font:Regular:14.5" \
-        icon.color=0xff88c0d0 \
-        icon.padding_left=8 \
+        icon.font="sketchybar-app-font:Regular:14.0" \
+        icon.color=0xffd4d4d8 \
+        icon.padding_left=4 \
         icon.padding_right=5 \
-        label.color=0xffeceff4 \
-        label.padding_right=10 \
-        label.max_chars=24 \
-        background.color=0xaa3b4252 \
-        background.corner_radius=7 \
-        background.height=24 \
-        background.drawing=on \
+        label.color=0xffa1a1aa \
+        label.padding_right=6 \
+        label.max_chars=22 \
+        background.drawing=off \
         script="$PLUGIN_DIR/front_app.sh" \
     --subscribe front_app front_app_switched
 
-# Right side (matches Waybar layout: wifi, cpu, volume, battery, clock)
+# Right side — clean borderless monochrome HUD on pure black
 sketchybar --add item clock right \
     --set clock \
         update_freq=10 \
-        icon="󰥔" \
-        icon.color=0xff88c0d0 \
-        icon.padding_left=8 \
-        icon.padding_right=5 \
-        label.padding_right=8 \
-        background.color=0xaa3b4252 \
-        background.corner_radius=7 \
-        background.height=24 \
-        background.drawing=on \
+        icon.drawing=off \
+        label.font="Hack Nerd Font:Semibold:12.0" \
+        label.color=0xfff4f4f5 \
+        label.padding_left=6 \
+        label.padding_right=4 \
+        background.drawing=off \
         script="$PLUGIN_DIR/clock.sh"
 
 sketchybar --add item battery right \
     --set battery \
         update_freq=60 \
-        icon.padding_left=8 \
+        icon.padding_left=6 \
         icon.padding_right=4 \
-        label.padding_right=8 \
-        background.color=0xaa3b4252 \
-        background.corner_radius=7 \
-        background.height=24 \
-        background.drawing=on \
+        label.color=0xffe4e4e7 \
+        label.padding_right=6 \
+        background.drawing=off \
         script="$PLUGIN_DIR/battery.sh" \
     --subscribe battery power_source_change system_woke
 
 sketchybar --add item volume right \
     --set volume \
-        icon.color=0xff88c0d0 \
-        icon.padding_left=8 \
+        icon.color=0xffa1a1aa \
+        icon.padding_left=6 \
         icon.padding_right=4 \
-        label.padding_right=8 \
-        background.color=0xaa3b4252 \
-        background.corner_radius=7 \
-        background.height=24 \
-        background.drawing=on \
+        label.color=0xffd4d4d8 \
+        label.padding_right=6 \
+        background.drawing=off \
         click_script="osascript -e \"set volume output muted (not (output muted of (get volume settings)))\" && sketchybar --trigger volume_change" \
         script="$PLUGIN_DIR/volume.sh" \
     --subscribe volume volume_change
@@ -117,40 +116,34 @@ sketchybar --add item cpu right \
     --set cpu \
         update_freq=5 \
         icon="󰻠" \
-        icon.color=0xffebcb8b \
-        icon.padding_left=8 \
+        icon.color=0xff71717a \
+        icon.padding_left=6 \
         icon.padding_right=4 \
-        label.padding_right=8 \
-        background.color=0xaa3b4252 \
-        background.corner_radius=7 \
-        background.height=24 \
-        background.drawing=on \
+        label.color=0xffd4d4d8 \
+        label.padding_right=6 \
+        background.drawing=off \
         script="$PLUGIN_DIR/cpu.sh"
 
 sketchybar --add item memory right \
     --set memory \
         update_freq=5 \
         icon="󰍛" \
-        icon.color=0xffa3be8c \
-        icon.padding_left=8 \
+        icon.color=0xff71717a \
+        icon.padding_left=6 \
         icon.padding_right=4 \
-        label.padding_right=8 \
-        background.color=0xaa3b4252 \
-        background.corner_radius=7 \
-        background.height=24 \
-        background.drawing=on \
+        label.color=0xffd4d4d8 \
+        label.padding_right=6 \
+        background.drawing=off \
         script="$PLUGIN_DIR/memory.sh"
 
 sketchybar --add item wifi right \
     --set wifi \
         update_freq=15 \
-        icon.padding_left=8 \
-        icon.padding_right=5 \
-        label.padding_right=8 \
-        background.color=0xaa3b4252 \
-        background.corner_radius=7 \
-        background.height=24 \
-        background.drawing=on \
+        icon.padding_left=6 \
+        icon.padding_right=4 \
+        label.color=0xff71717a \
+        label.padding_right=6 \
+        background.drawing=off \
         script="$PLUGIN_DIR/wifi.sh" \
     --subscribe wifi system_woke
 

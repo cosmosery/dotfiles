@@ -7,19 +7,19 @@ CHARGING="$(printf '%s\n' "$BATT_INFO" | grep -E "AC Power|charging" || true)"
 
 if [ -n "$CHARGING" ]; then
     ICON="󰂄"
-    COLOR="0xffa3be8c"
+    COLOR="0xff4ade80"
 elif [ "$PERCENTAGE" -ge 80 ]; then
     ICON="󰁹"
-    COLOR="0xffeceff4"
+    COLOR="0xffd4d4d8"
 elif [ "$PERCENTAGE" -ge 50 ]; then
     ICON="󰁾"
-    COLOR="0xffeceff4"
+    COLOR="0xffd4d4d8"
 elif [ "$PERCENTAGE" -ge 20 ]; then
     ICON="󰁻"
-    COLOR="0xffebcb8b"
+    COLOR="0xfffbbf24"
 else
     ICON="󰂃"
-    COLOR="0xffbf616a"
+    COLOR="0xfff87171"
 fi
 
 /Users/rpcos/.local/bin/sketchybar --set "$NAME" icon="$ICON" icon.color="$COLOR" label="${PERCENTAGE}%"

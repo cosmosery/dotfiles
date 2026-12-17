@@ -6,11 +6,11 @@ LEVEL="$(sysctl -n kern.memorystatus_vm_pressure_level 2>/dev/null || echo 1)"
 PRESSURE="$((100 - FREE_PCT))"
 
 if [ "$LEVEL" -ge 4 ] || [ "$PRESSURE" -ge 85 ]; then
-    COLOR="0xffbf616a"
+    COLOR="0xfff87171"
 elif [ "$LEVEL" -ge 2 ] || [ "$PRESSURE" -ge 70 ]; then
-    COLOR="0xffebcb8b"
+    COLOR="0xfffbbf24"
 else
-    COLOR="0xffa3be8c"
+    COLOR="0xff71717a"
 fi
 
 /Users/rpcos/.local/bin/sketchybar --set "$NAME" icon.color="$COLOR" label="${PRESSURE}%"
