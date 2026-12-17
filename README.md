@@ -1,39 +1,50 @@
-# Personal Dotfiles & Infrastructure Configs
+[English](README.md) | [한국어](README.ko.md)
 
-Multi-machine configurations across macOS (`clarinet`), Ubuntu 26.04 + Hyprland (`freerpcos` / ProBook), OCI (`home`), and Dorm (`dorm` / `dorm-windows` / `dorm-ubuntu`).
+# dotfiles
 
-## Structure
+My setup across four machines connected over Tailscale:
 
-- `common/` — Shared editor, multiplexer & shell history configs
-  - `nvim/` — LazyVim configuration
-  - `tmux/` — Nord-themed tmux config (`C-a` prefix)
-  - `herdr/` — Nord-themed Herdr configuration + `move-pane.py` (neighbor swap / split-direction rotation)
-  - `atuin/config.toml` — Cross-machine encrypted shell history client config (syncs to `oci-home` over Tailscale)
-- `macos/` — macOS (`clarinet`) configs
-  - `.aerospace.toml` — AeroSpace tiling WM + SketchyBar hooks + per-monitor top gaps
-  - `sketchybar/` — Nord-themed SketchyBar config, AeroSpace workspace/app-icon & memory pressure plugins, LaunchAgent
-  - `hammerspoon/init.lua` — Vifari, `Cmd+Tab` Vim navigation, `Hyper + T/B/O/K/D/M` one-shot app launcher
-  - `karabiner/karabiner.json` — Karabiner-Elements profile, including `Caps Lock` Hyper & hfd.cn knob mappings. Restore to `~/.config/karabiner/karabiner.json`.
-  - `macos-defaults.sh` — Reproducible macOS defaults (fast `KeyRepeat`, Dock seal, Menu Bar auto-hide, 3-finger drag, `Ctrl+Cmd` window drag)
-  - `.zprofile`, `.zshrc`, `.gitconfig` — Clean deduplicated PATH + `zoxide`, `direnv`, `atuin`, `yazi` (`y`) hooks
-- `ubuntu-hyprland/` — Ubuntu 26.04 (`freerpcos`) Nord Hyprland setup
-  - `hypr/` — Hyprland `0.53.3` config (AeroSpace-aligned `Alt` bindings), `hyprlock`, `hypridle` (no suspend)
-  - `waybar/` — Floating Nord pill bar (`JetBrainsMono Nerd Font`)
-  - `fuzzel/`, `mako/`, `waypaper/`, `nwg-displays/`, `fcitx5/` (Hangul + Right-Alt `korean:ralt_hangul`)
-  - `applications/` — Patched GNOME Settings (`env -u GTK_THEME XDG_CURRENT_DESKTOP=GNOME`), HyprMod, Waypaper `.desktop` entries
-  - `shell/` — `.bashrc`, `.zshrc` (with Atuin sync), `.tmux.conf`, `.gitconfig`
-  - `install.sh` — Reproducible Ubuntu bootstrap script
-- `infra/` — Docker Compose definitions (public keys / non-secret configs only)
-  - `oci-home/atuin/docker-compose.yml` — Self-hosted Atuin sync server + Postgres (Tailscale-only)
-  - `oci-home/beszel/compose.yml` — Beszel Hub + Host Agent
-  - `probook-freerpcos/portainer-agent/compose.yml`
-  - `dorm-rpcoserver/boinc/docker-compose.yml` & `monitoring/docker-compose.yml`
+- **clarinet** — MacBook Pro 14 (M1 Pro, macOS) — main daily machine
+- **freerpcos** — HP ProBook (Ubuntu 26.04 + Hyprland) — Linux laptop
+- **home** — OCI Ubuntu (ARM64) — 24/7 hub (Atuin sync server, Beszel, monitoring)
+- **dorm** — home lab server (Ubuntu x86_64)
 
-## macOS AeroSpace desk layout
+The goal is simple: keep macOS and Linux feeling roughly the same from the keyboard, stay out of the mouse when possible, and keep shell history synced across all four boxes without sending it to a third-party cloud.
 
-Press `Option+Shift+O` to restore the desk layout on connected displays. Extra tiled windows move to workspaces 2, 6, or 8. The built-in display uses KakaoTalk, Token Monitor, and Apple Music in workspace 9.
+## Layout
 
-From the repository root, install the helper with Xcode's macOS SDK. The binding uses Homebrew's Python 3 and AeroSpace at `/opt/homebrew/bin`. AeroSpace needs Accessibility access to restore minimized windows and position the optional floating panel.
+```text
+common/           Shared configs (LazyVim, tmux, Herdr, Atuin client)
+macos/            AeroSpace, SketchyBar, Karabiner, Hammerspoon, shell, defaults, scripts
+ubuntu-hyprland/  Hyprland, Waybar, fuzzel, mako, fcitx5, shell, install.sh
+infra/            Docker Compose files for home / dorm / probook (no secrets)
+```
+
+## macOS (`clarinet`)
+
+### Window management & top bar
+- **AeroSpace** (`macos/.aerospace.toml`): i3-style tiling with `Alt` bindings matched to Hyprland on Ubuntu. Workspaces 1–9 are pinned per monitor, KakaoTalk main window tiles while chat popups float, and `Option+Shift+O` runs `macos/aerospace/restore-desk-layout.py` + `desk-window-geometry.swift` to put my 3-monitor desk layout back in place.
+- **SketchyBar** (`macos/sketchybar/`): The Dock is hidden (`autohide-delay 1000`) and the native menu bar auto-hides. SketchyBar sits flush inside the MacBook notch (`41pt` tall, `237pt` notch cutout, pure black `#000000` background so the notch disappears into the mini-LED panel).
+  - Left: active/occupied workspaces with app icons (`sketchybar-app-font`) and the focused app name.
+  - Right: remote node reachability (`home`/`dorm`/`freerpcos`), live network throughput, live CPU and memory-pressure sparkline graphs, volume, battery, instant `EN`/`한` input indicator (`AppleSelectedInputSourcesChangedNotification`), and clock.
+  - `plugins/display_filter.sh` automatically turns SketchyBar off on tablet virtual displays (`SideScreen`, `GalaxyTabS9`) where AeroSpace also sets `outer.top = 0`.
+- **macOS defaults** (`macos/macos-defaults.sh`): fast key repeat (`KeyRepeat=2`, `InitialKeyRepeat=15`), no press-and-hold accent popup, `Ctrl+Cmd+drag` anywhere to move windows, and sharp square window corners (`NSConvolutionOverride1/2 = 0.01`).
+
+### Keyboard & automation
+- **Karabiner-Elements** (`macos/karabiner/karabiner.json`):
+  - `Caps Lock` held = Hyper (`Ctrl+Opt+Cmd+Shift`), tapped = Caps Lock.
+  - `Right Option + H/J/K/L` = arrow keys (works with `Shift`/`Cmd`/`Ctrl` for selection and line jumps, no conflict with Homerow).
+  - `Right Cmd` (and `Right Opt` on the `hfd.cn` external keyboard) = instant `F19` for Korean/English toggle.
+  - `Fn+J` / `Fn+K` = Page Down / Page Up.
+  - External volume knob (`hfd.cn`): display focus switching, brightness, and browser zoom.
+- **Hammerspoon** (`macos/hammerspoon/init.lua`):
+  - `Vifari` Spoon for Safari Vim keys.
+  - `h/j/k/l` navigation while holding `Cmd+Tab`.
+  - `Hyper + T/B/O/K/D/M` to jump straight to `cmux`, `Chrome`, `Obsidian`, `KakaoTalk`, `Discord`, or `Token Monitor`.
+
+### Desk layout helper build
+
+`Option+Shift+O` expects Homebrew `aerospace` and `python3` in `/opt/homebrew/bin`, plus Accessibility access for AeroSpace:
 
 ```bash
 mkdir -p "$HOME/.config/aerospace"
@@ -43,12 +54,20 @@ xcrun --sdk macosx swiftc -sdk "$sdk" -O macos/aerospace/desk-window-geometry.sw
   -o "$HOME/.config/aerospace/desk-window-geometry"
 ```
 
-Use `macos/.aerospace.toml` as `~/.aerospace.toml`, or merge its binding, gaps, and monitor assignments into your active AeroSpace config. Run `aerospace reload-config` after installation. The latest restore result is recorded in `~/.config/aerospace/restore-desk-layout.last.log`.
+### Other macOS notes
+- **Fn+E for Emoji**: set *System Settings → Keyboard → Press 🌐 key to → Do Nothing* so macOS handles `Fn+E` natively.
+- **Tablet second display** (`macos/scripts/tablet-display`): toggles a BetterDisplay 16:10 virtual screen for a Galaxy Tab S9 and points Sunshine at its live `displayID` (`tablet-display on|off|status`).
 
-## macOS Fn shortcuts
+## Shell & CLI (macOS + Ubuntu)
 
-- `Fn+J` and `Fn+K` send Page Down and Page Up through the Karabiner profile.
-- To open Emoji & Symbols with `Fn+E`, set **System Settings → Keyboard → Press 🌐 key to → Do Nothing**. macOS provides `Fn+E` as a built-in shortcut.
+Both `clarinet` (`macos/.zshrc`) and `freerpcos` (`ubuntu-hyprland/shell/.bashrc`, `.zshrc`) share the same CLI workflow:
+
+- **Atuin** (`common/atuin/config.toml` + `infra/oci-home/atuin/docker-compose.yml`): encrypted shell history synced across all 4 machines via a Tailscale-only Atuin server on `home`. `Ctrl+R` searches globally, `↑` searches the current directory.
+- **zoxide** (`z`, `zi`) and **direnv**: fast directory jumps and per-project `.envrc` auto-loading.
+- **Yazi** (`y`): terminal file manager; pressing `q` drops the shell into the directory you navigated to.
+- **eza** + **fzf-tab** + **bat** (`bcat`): `ls`/`ll`/`lt` with icons and git status, automatic `eza` listing on `cd`/`z`, and fuzzy `Tab` completion with previews.
+- **sesh** (`t` in shell, `C-a T` inside tmux): fuzzy switcher across running tmux sessions and zoxide directories.
+- **lazydocker** (`ld`), **git-delta** (Nord theme, `rerere.enabled`, `push.autoSetupRemote`), `vim` → `nvim`, and `del` → safe trash (`trash` / `gio trash`).
 
 ## Quick Restore (Ubuntu 26.04)
 
