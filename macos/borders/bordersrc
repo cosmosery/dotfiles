@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+options=(
+    style=square
+    width=2.5
+    hidpi=on
+    active_color=0x00000000
+    inactive_color=0x00000000
+)
+
+/Users/rpcos/.local/bin/borders "${options[@]}"
