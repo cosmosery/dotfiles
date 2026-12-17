@@ -30,8 +30,8 @@ automatically-unhide-macos-hidden-apps = false
     preset = 'qwerty'
 
 [gaps]
-    inner.horizontal = [{ monitor."^ULTRON 2760G$" = 4 }, 5]
-    inner.vertical =   5
+    inner.horizontal = 2
+    inner.vertical =   2
     outer.left =       0
     outer.bottom =     0
     outer.top =        [{ monitor."Built-in Retina Display" = 3 }, { monitor."^SideScreen$" = 0 }, { monitor."^GalaxyTabS9$" = 0 }, 36]
